@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylish URL Shortener</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 Stylish URL Shortener</h1>
+        <p class="subtitle">Paste your link below and get a beautiful short URL instantly</p>
+        
+        <form id="shortenForm" action="/shorten" method="post">
+            <input type="url" name="original_url" placeholder="Enter your URL here..." required>
+            <button type="submit">Shorten URL</button>
+        </form>
+
+        {% if short_url %}
+        <div class="result">
+            <p>✨ Your Short URL:</p>
+            <a href="{{ short_url }}" target="_blank" class="short-link">{{ short_url }}</a>
+            <button id="copyBtn" data-url="{{ short_url }}">Copy</button>
+        </div>
+        {% endif %}
+    </div>
+
+    <footer>
+        <p>Made with ❤️ using FastAPI</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
